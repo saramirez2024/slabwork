@@ -49,13 +49,15 @@ export default function Problem() {
                 delay: shouldReduceMotion ? 0 : i * 0.15,
               }}
               viewport={{ once: true, margin: "-50px" }}
-              className="bg-dark border border-concrete-gray p-6 hover:border-orange-accent hover:shadow-[0_0_30px_rgba(255,107,0,0.4)] transition-all"
+              className="card-industrial accent-bar-top p-6 pt-8 hover:border-emerald-500/50 hover:shadow-[0_0_40px_rgba(16,185,129,0.35),0_0_80px_rgba(52,211,153,0.12)] transition-all"
             >
-              <problem.icon
-                size={24}
-                className="text-orange-accent mb-4"
-                aria-label={problem.title}
-              />
+              <div className="w-10 h-10 rounded-lg flex items-center justify-center bg-gradient-to-br from-emerald-500/20 to-emerald-300/20 mb-4">
+                <problem.icon
+                  size={24}
+                  className="text-emerald-500"
+                  aria-label={problem.title}
+                />
+              </div>
               <h3 className="font-bold text-lg mb-2">{problem.title}</h3>
               <p className="text-sm text-text-secondary">
                 {problem.description}

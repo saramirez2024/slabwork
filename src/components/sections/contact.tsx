@@ -64,7 +64,7 @@ export default function Contact() {
     return (
       <section id="contact" className="py-24 px-4 bg-dark">
         <div className="max-w-2xl mx-auto text-center">
-          <h2 className="font-heading text-3xl sm:text-4xl font-bold uppercase tracking-wider mb-4 text-orange-accent">
+          <h2 className="font-heading text-3xl sm:text-4xl font-bold uppercase tracking-wider mb-4 text-gradient">
             Thanks!
           </h2>
           <p className="text-text-secondary text-lg">
@@ -92,143 +92,145 @@ export default function Contact() {
           new site, free.
         </p>
 
-        <form onSubmit={handleSubmit} className="space-y-6">
-          <div>
-            <label htmlFor="contact-name" className="sr-only">
-              Full name
-            </label>
-            <Input
-              id="contact-name"
-              type="text"
-              placeholder="Your name"
-              aria-label="Full name"
-              required
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              disabled={formState === "submitting"}
-              className="bg-dark-card border-concrete-gray text-white placeholder:text-text-muted h-12"
-            />
-          </div>
+        <div className="border-gradient card-industrial p-6 md:p-8">
+          <form onSubmit={handleSubmit} className="space-y-6">
+            <div>
+              <label htmlFor="contact-name" className="sr-only">
+                Full name
+              </label>
+              <Input
+                id="contact-name"
+                type="text"
+                placeholder="Your name"
+                aria-label="Full name"
+                required
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                disabled={formState === "submitting"}
+                className="bg-dark border-concrete-gray text-white placeholder:text-text-muted h-12 focus:ring-emerald-500/50 focus:border-emerald-500/50"
+              />
+            </div>
 
-          <div>
-            <label htmlFor="contact-phone" className="sr-only">
-              Phone number
-            </label>
-            <Input
-              id="contact-phone"
-              type="tel"
-              placeholder="(713) 555-0123"
-              aria-label="Phone number"
-              required
-              value={phone}
-              onChange={(e) => setPhone(e.target.value)}
-              disabled={formState === "submitting"}
-              className="bg-dark-card border-concrete-gray text-white placeholder:text-text-muted h-12"
-            />
-          </div>
+            <div>
+              <label htmlFor="contact-phone" className="sr-only">
+                Phone number
+              </label>
+              <Input
+                id="contact-phone"
+                type="tel"
+                placeholder="(713) 555-0123"
+                aria-label="Phone number"
+                required
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                disabled={formState === "submitting"}
+                className="bg-dark border-concrete-gray text-white placeholder:text-text-muted h-12 focus:ring-emerald-500/50 focus:border-emerald-500/50"
+              />
+            </div>
 
-          <div>
-            <label htmlFor="contact-email" className="sr-only">
-              Email
-            </label>
-            <Input
-              id="contact-email"
-              type="email"
-              placeholder="your@email.com"
-              aria-label="Email address"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              disabled={formState === "submitting"}
-              className="bg-dark-card border-concrete-gray text-white placeholder:text-text-muted h-12"
-            />
-          </div>
+            <div>
+              <label htmlFor="contact-email" className="sr-only">
+                Email
+              </label>
+              <Input
+                id="contact-email"
+                type="email"
+                placeholder="your@email.com"
+                aria-label="Email address"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                disabled={formState === "submitting"}
+                className="bg-dark border-concrete-gray text-white placeholder:text-text-muted h-12 focus:ring-emerald-500/50 focus:border-emerald-500/50"
+              />
+            </div>
 
-          <div>
-            <label htmlFor="contact-trade" className="sr-only">
-              Trade type
-            </label>
-            <select
-              id="contact-trade"
-              aria-label="Trade type"
-              required
-              value={tradeType}
-              onChange={(e) => setTradeType(e.target.value)}
-              disabled={formState === "submitting"}
-              className="w-full h-12 px-3 bg-dark-card border border-concrete-gray text-white rounded-md focus:outline-none focus:ring-2 focus:ring-orange-accent"
-            >
-              <option value="" disabled>
-                Select your trade
-              </option>
-              {tradeTypes.map((t) => (
-                <option key={t} value={t}>
-                  {t}
+            <div>
+              <label htmlFor="contact-trade" className="sr-only">
+                Trade type
+              </label>
+              <select
+                id="contact-trade"
+                aria-label="Trade type"
+                required
+                value={tradeType}
+                onChange={(e) => setTradeType(e.target.value)}
+                disabled={formState === "submitting"}
+                className="w-full h-12 px-3 bg-dark border border-concrete-gray text-white rounded-md focus:outline-none focus:ring-2 focus:ring-emerald-500/50"
+              >
+                <option value="" disabled>
+                  Select your trade
                 </option>
-              ))}
-            </select>
-          </div>
+                {tradeTypes.map((t) => (
+                  <option key={t} value={t}>
+                    {t}
+                  </option>
+                ))}
+              </select>
+            </div>
 
-          <div>
-            <label htmlFor="contact-description" className="sr-only">
-              Brief description
-            </label>
-            <textarea
-              id="contact-description"
-              placeholder="Tell us about your business..."
-              aria-label="Brief description of your business"
-              maxLength={500}
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
-              disabled={formState === "submitting"}
-              rows={4}
-              className="w-full px-3 py-3 bg-dark-card border border-concrete-gray text-white rounded-md placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-orange-accent resize-none"
-            />
-          </div>
+            <div>
+              <label htmlFor="contact-description" className="sr-only">
+                Brief description
+              </label>
+              <textarea
+                id="contact-description"
+                placeholder="Tell us about your business..."
+                aria-label="Brief description of your business"
+                maxLength={500}
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                disabled={formState === "submitting"}
+                rows={4}
+                className="w-full px-3 py-3 bg-dark border border-concrete-gray text-white rounded-md placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-emerald-500/50 resize-none"
+              />
+            </div>
 
-          {formState === "error" && (
-            <p className="text-red-400 text-sm">
-              Something went wrong. Please try again or call [SAM_PHONE_NUMBER].
-            </p>
-          )}
-
-          <Button
-            type="submit"
-            disabled={formState === "submitting"}
-            className="w-full sm:max-w-sm mx-auto block bg-orange-accent text-dark uppercase font-bold h-12 hover:bg-orange-accent/90 text-base"
-          >
-            {formState === "submitting" ? (
-              <span className="flex items-center gap-2">
-                <svg
-                  className="animate-spin h-4 w-4"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                >
-                  <circle
-                    className="opacity-25"
-                    cx="12"
-                    cy="12"
-                    r="10"
-                    stroke="currentColor"
-                    strokeWidth="4"
-                  />
-                  <path
-                    className="opacity-75"
-                    fill="currentColor"
-                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
-                  />
-                </svg>
-                Sending...
-              </span>
-            ) : (
-              "Get My Free Mockup"
+            {formState === "error" && (
+              <p className="text-red-400 text-sm">
+                Something went wrong. Please try again or call [SAM_PHONE_NUMBER].
+              </p>
             )}
-          </Button>
-        </form>
+
+            <Button
+              type="submit"
+              disabled={formState === "submitting"}
+              className="w-full sm:max-w-sm mx-auto block btn-gradient uppercase font-bold h-12 text-base rounded-lg"
+            >
+              {formState === "submitting" ? (
+                <span className="flex items-center gap-2">
+                  <svg
+                    className="animate-spin h-4 w-4"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                  >
+                    <circle
+                      className="opacity-25"
+                      cx="12"
+                      cy="12"
+                      r="10"
+                      stroke="currentColor"
+                      strokeWidth="4"
+                    />
+                    <path
+                      className="opacity-75"
+                      fill="currentColor"
+                      d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
+                    />
+                  </svg>
+                  Sending...
+                </span>
+              ) : (
+                "Get My Free Mockup"
+              )}
+            </Button>
+          </form>
+        </div>
 
         <p className="text-text-secondary text-sm text-center mt-8">
           Prefer to talk? Call [SAM_PHONE_NUMBER] or text us on{" "}
           <a
             href="[WHATSAPP_URL]"
-            className="text-orange-accent hover:underline"
+            className="text-gradient hover:underline"
           >
             WhatsApp &rarr;
           </a>

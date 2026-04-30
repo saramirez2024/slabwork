@@ -35,6 +35,10 @@ export default function Hero() {
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      {/* Ambient background blobs */}
+      <div className="bg-blob-emerald -top-40 -left-40" aria-hidden="true" />
+      <div className="bg-blob-mint -bottom-32 -right-32" aria-hidden="true" />
+
       {/* SVG cross-hatch background */}
       <div className="absolute inset-0 opacity-10">
         <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
@@ -47,7 +51,7 @@ export default function Hero() {
             >
               <path
                 d="M 0 0 L 20 20 M 20 0 L 0 20"
-                stroke="#FF6B00"
+                stroke="#10B981"
                 strokeWidth="0.5"
                 fill="none"
               />
@@ -65,7 +69,7 @@ export default function Hero() {
       >
         {/* Badge */}
         <motion.div variants={item} className="flex justify-center mb-6">
-          <span className="inline-flex items-center gap-2 bg-orange-accent text-dark uppercase font-bold tracking-wider text-sm px-4 py-2">
+          <span className="border-gradient inline-flex items-center gap-2 bg-emerald-500/10 text-emerald-400 uppercase font-bold tracking-wider text-sm px-4 py-2 rounded-full">
             <Wrench size={16} aria-label="Wrench icon" />
             Built for the trades
           </span>
@@ -77,7 +81,7 @@ export default function Hero() {
           className="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold uppercase leading-tight tracking-wider mb-6"
         >
           Your Work Speaks for Itself.{" "}
-          <span className="text-orange-accent">
+          <span className="text-gradient">
             Now Your Website Will Too.
           </span>
         </motion.h1>
@@ -100,7 +104,7 @@ export default function Hero() {
             href="#contact"
             className={cn(
               buttonVariants(),
-              "bg-orange-accent text-dark uppercase font-bold h-12 px-8 hover:bg-orange-accent/90 text-base"
+              "btn-gradient uppercase font-bold h-12 px-8 text-base rounded-lg"
             )}
           >
             Get Your Free Mockup
@@ -109,7 +113,7 @@ export default function Hero() {
             href="#case-study"
             className={cn(
               buttonVariants({ variant: "outline" }),
-              "border-white text-white hover:bg-white hover:text-dark h-12 px-8 text-base"
+              "border border-emerald-500/40 text-emerald-400 hover:bg-emerald-500/10 h-12 px-8 text-base rounded-lg"
             )}
           >
             See Our Work &rarr;
@@ -119,17 +123,17 @@ export default function Hero() {
         {/* Trust strip */}
         <motion.div
           variants={item}
-          className="pt-8 border-t border-concrete-gray"
+          className="pt-8 border-t border-emerald-500/20"
         >
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             {trustItems.map((text) => (
               <div
                 key={text}
-                className="flex items-center justify-center gap-2"
+                className="card-industrial flex items-center justify-center gap-2 px-3 py-2"
               >
                 <Check
                   size={16}
-                  className="text-orange-accent flex-shrink-0"
+                  className="text-emerald-500 flex-shrink-0"
                   aria-label="Checkmark"
                 />
                 <span className="text-sm text-text-secondary">{text}</span>

@@ -9,50 +9,67 @@ import { Badge } from "@/components/ui/badge";
 const tiers = [
   {
     name: "STARTER",
-    price: "$500",
-    priceLabel: "one-time",
-    bestFor: "Handymen, small operators",
+    price: "$599",
+    priceLabel: "setup",
+    monthly: "$59.99/mo",
+    bestFor: "No website yet, or one that's clearly outdated",
     highlighted: false,
     features: [
-      "5 custom pages",
-      "Mobile optimized",
+      "Single landing page (custom-built)",
+      "Mobile-first design",
       "Contact form",
       "Google Business integration",
-      "5 days to launch",
+      "5-day launch",
     ],
-    note: null,
+    note: "Monthly covers hosting + small revisions. Bigger updates billed hourly.",
   },
   {
     name: "PROFESSIONAL",
-    price: "$1,200",
-    priceLabel: "one-time",
-    bestFor: "Painters, plumbers, contractors",
+    price: "$999",
+    priceLabel: "setup",
+    monthly: "$79.99/mo",
+    bestFor: "Existing site that needs a real upgrade",
     highlighted: true,
     features: [
-      "All in Starter",
+      "Everything in Starter",
       "Project gallery (before/after)",
       "Testimonials section",
-      "SEO optimization",
-      "Google Analytics",
-      "Free updates for 3 months",
+      "Custom animations + scroll effects",
+      "SEO + Google Analytics setup",
     ],
-    note: "After 3 months: optional maintenance from $50/mo, or update it yourself.",
+    note: "Monthly covers hosting + small revisions. Bigger updates billed hourly.",
   },
   {
-    name: "ENTERPRISE",
-    price: "Custom",
-    priceLabel: "pricing",
-    bestFor: "Larger contractors, teams",
+    name: "PREMIUM",
+    price: "$1,299",
+    priceLabel: "setup",
+    monthly: "$99/mo",
+    bestFor: "Decent site that needs a redesign with flare",
     highlighted: false,
     features: [
-      "All in Professional",
-      "Appointment booking",
-      "Multi-location",
-      "Bilingual site",
-      "CRM integration",
-      "1-month ongoing support",
+      "Everything in Professional",
+      "Up to 5 pages (services, FAQ, blog, gallery)",
+      "Booking integration (Calendly or similar)",
+      "Custom illustrations / photo editing",
+      "Bilingual (EN/ES) site",
     ],
-    note: null,
+    note: "Monthly covers hosting + small revisions. Bigger updates billed hourly.",
+  },
+  {
+    name: "CUSTOM",
+    price: "$1,599+",
+    priceLabel: "starting",
+    monthly: "Custom",
+    bestFor: "Multi-location, backend, integrations",
+    highlighted: false,
+    features: [
+      "Everything in Premium",
+      "Custom backend / CRM",
+      "Multi-location support",
+      "Custom integrations (Stripe, Twilio, etc.)",
+      "Scope and timeline quoted up front",
+    ],
+    note: "Monthly retainer scoped to the build. Hourly rate disclosed in proposal.",
   },
 ];
 
@@ -66,7 +83,7 @@ export default function Pricing() {
           Pricing That Makes Sense
         </h2>
 
-        <div className="grid md:grid-cols-3 gap-6 items-start">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 items-start">
           {tiers.map((tier, i) => (
             <motion.div
               key={tier.name}
@@ -81,14 +98,15 @@ export default function Pricing() {
                 delay: shouldReduceMotion ? 0 : i * 0.1,
               }}
               viewport={{ once: true }}
-              className={`bg-dark border p-6 relative ${
+              className={cn(
+                "p-6 relative rounded-xl",
                 tier.highlighted
-                  ? "border-orange-accent shadow-[0_0_30px_rgba(255,107,0,0.4)] md:scale-105"
-                  : "border-concrete-gray"
-              }`}
+                  ? "border-gradient glow-brand md:scale-105 animate-glow-pulse bg-dark"
+                  : "card-industrial"
+              )}
             >
               {tier.highlighted && (
-                <Badge className="absolute -top-3 left-1/2 -translate-x-1/2 bg-orange-accent text-dark font-bold uppercase">
+                <Badge className="absolute -top-3 left-1/2 -translate-x-1/2 btn-gradient border-0 uppercase z-10">
                   Most Popular
                 </Badge>
               )}
@@ -96,12 +114,17 @@ export default function Pricing() {
                 {tier.name}
               </h3>
               <div className="mb-4">
-                <span className="text-4xl text-orange-accent font-bold">
+                <span className="text-4xl text-gradient font-bold">
                   {tier.price}
                 </span>
                 <span className="text-text-muted text-sm ml-2">
                   {tier.priceLabel}
                 </span>
+                {tier.monthly && (
+                  <p className="text-text-secondary text-sm mt-1">
+                    + {tier.monthly} retainer
+                  </p>
+                )}
               </div>
               <p className="text-text-muted text-xs mb-6">
                 Best for: {tier.bestFor}
@@ -112,11 +135,13 @@ export default function Pricing() {
                     key={feature}
                     className="flex items-start gap-2 text-sm text-text-secondary"
                   >
-                    <Check
-                      size={16}
-                      className="text-orange-accent flex-shrink-0 mt-0.5"
-                      aria-label="Included"
-                    />
+                    <span className="w-5 h-5 rounded-full bg-gradient-to-br from-emerald-500/20 to-emerald-300/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <Check
+                        size={12}
+                        className="text-emerald-500"
+                        aria-label="Included"
+                      />
+                    </span>
                     {feature}
                   </li>
                 ))}
@@ -128,10 +153,7 @@ export default function Pricing() {
                 href="#contact"
                 className={cn(
                   buttonVariants(),
-                  "w-full uppercase font-bold",
-                  tier.highlighted
-                    ? "bg-orange-accent text-dark hover:bg-orange-accent/90"
-                    : "bg-concrete-gray text-white hover:bg-concrete-gray/80"
+                  "w-full uppercase font-bold btn-gradient rounded-lg"
                 )}
               >
                 Get Free Mockup

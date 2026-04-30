@@ -49,7 +49,8 @@ export default function HowItWorks() {
           {/* Connecting line — desktop */}
           <div className="hidden md:block absolute top-12 left-0 right-0 h-0.5 bg-concrete-gray">
             <motion.div
-              className="h-full bg-orange-accent"
+              className="h-full"
+              style={{ background: 'linear-gradient(90deg, #059669, #34D399)' }}
               initial={shouldReduceMotion ? { width: "100%" } : { width: "0%" }}
               whileInView={{ width: "100%" }}
               transition={{ duration: 1.2, ease: "easeOut" }}
@@ -60,7 +61,8 @@ export default function HowItWorks() {
           {/* Connecting line — mobile */}
           <div className="md:hidden absolute top-0 bottom-0 left-6 w-0.5 bg-concrete-gray">
             <motion.div
-              className="w-full bg-orange-accent"
+              className="w-full"
+              style={{ background: 'linear-gradient(180deg, #059669, #34D399)' }}
               initial={
                 shouldReduceMotion ? { height: "100%" } : { height: "0%" }
               }
@@ -88,20 +90,22 @@ export default function HowItWorks() {
                 viewport={{ once: true }}
                 className="text-center relative"
               >
-                <div className="text-4xl text-concrete-gray font-heading mb-2">
+                <div className="text-4xl text-gradient font-heading mb-2">
                   {step.day}
                 </div>
-                <div className="w-10 h-10 mx-auto bg-dark border-2 border-orange-accent flex items-center justify-center mb-4 relative z-10">
+                <div className="w-10 h-10 mx-auto btn-gradient rounded-lg flex items-center justify-center mb-4 relative z-10">
                   <step.icon
                     size={20}
-                    className="text-orange-accent"
+                    className="text-white"
                     aria-label={step.title}
                   />
                 </div>
-                <h3 className="font-bold text-lg mb-2">{step.title}</h3>
-                <p className="text-sm text-text-secondary">
-                  {step.description}
-                </p>
+                <div className="card-industrial p-4">
+                  <h3 className="font-bold text-lg mb-2">{step.title}</h3>
+                  <p className="text-sm text-text-secondary">
+                    {step.description}
+                  </p>
+                </div>
               </motion.div>
             ))}
           </div>
@@ -124,15 +128,15 @@ export default function HowItWorks() {
                 viewport={{ once: true }}
                 className="flex gap-6 relative"
               >
-                <div className="flex-shrink-0 w-12 h-12 bg-dark border-2 border-orange-accent flex items-center justify-center relative z-10">
+                <div className="flex-shrink-0 w-12 h-12 btn-gradient rounded-lg flex items-center justify-center relative z-10">
                   <step.icon
                     size={20}
-                    className="text-orange-accent"
+                    className="text-white"
                     aria-label={step.title}
                   />
                 </div>
-                <div>
-                  <span className="text-sm text-concrete-gray font-heading">
+                <div className="card-industrial p-4 flex-1">
+                  <span className="text-sm text-gradient font-heading">
                     {step.day}
                   </span>
                   <h3 className="font-bold text-lg">{step.title}</h3>

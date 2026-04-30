@@ -59,13 +59,15 @@ export default function TargetAudience() {
                 delay: shouldReduceMotion ? 0 : i * 0.1,
               }}
               viewport={{ once: true }}
-              className="bg-dark border border-concrete-gray p-6 text-center hover:border-orange-accent transition-colors"
+              className="card-industrial p-6 text-center hover:border-emerald-500/50 hover:shadow-[0_0_30px_rgba(16,185,129,0.25)] transition-all"
             >
-              <audience.icon
-                size={32}
-                className="text-orange-accent mx-auto mb-4"
-                aria-label={audience.title}
-              />
+              <div className="w-10 h-10 rounded-lg flex items-center justify-center bg-gradient-to-br from-emerald-500/20 to-emerald-300/20 mx-auto mb-4">
+                <audience.icon
+                  size={24}
+                  className="text-emerald-500"
+                  aria-label={audience.title}
+                />
+              </div>
               <h3 className="font-bold text-sm mb-2">{audience.title}</h3>
               <p className="text-xs text-text-secondary">
                 {audience.description}
